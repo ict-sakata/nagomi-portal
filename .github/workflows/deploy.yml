@@ -1,0 +1,59 @@
+name: Deploy to Xserver
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-xserver
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      MAIL_TO: ${{ secrets.MAIL_TO }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP syntax check
+        run: find public -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Generate config.local.php from secrets
+        if: ${{ env.MAIL_TO != '' }}
+        env:
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+        run: |
+          php -r '
+            $to = getenv("MAIL_TO"); $from = getenv("MAIL_FROM") ?: $to;
+            file_put_contents("public/inc/config.local.php",
+              "<?php\n\$MAIL_CONFIG[\"to\"] = " . var_export($to, true) . ";\n\$MAIL_CONFIG[\"from\"] = " . var_export($from, true) . ";\n");
+          '
+        # MAIL_TO が未設定の場合はこのステップを飛ばし、サーバ上の既存ファイルを保持します
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          HOST: ${{ secrets.XSERVER_HOST }}
+          PORT: ${{ secrets.XSERVER_PORT || '10022' }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync to Xserver
+        env:
+          HOST: ${{ secrets.XSERVER_HOST }}
+          USER: ${{ secrets.XSERVER_USER }}
+          PORT: ${{ secrets.XSERVER_PORT || '10022' }}
+          DEST: ${{ secrets.XSERVER_PATH }}
+        run: |
+          test -n "$DEST" || { echo "XSERVER_PATH is not set"; exit 1; }
+          sed -i "s|__DOCROOT__|${DEST%/}|g" public/.htaccess
+          chmod 755 public/inc/php83.fcgi
+          rsync -rlptvz --delete \
+            --filter='P inc/config.local.php' \
+            --filter='P .htpasswd' \
+            -e "ssh -p $PORT -i ~/.ssh/id_deploy" \
+            public/ "$USER@$HOST:${DEST%/}/"
