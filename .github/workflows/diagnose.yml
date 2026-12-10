@@ -1,0 +1,35 @@
+name: Diagnose server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.XSERVER_SSH_KEY }}
+          HOST: ${{ secrets.XSERVER_HOST }}
+          PORT: ${{ secrets.XSERVER_PORT || '10022' }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Inspect server
+        env:
+          HOST: ${{ secrets.XSERVER_HOST }}
+          USER: ${{ secrets.XSERVER_USER }}
+          PORT: ${{ secrets.XSERVER_PORT || '10022' }}
+          DEST: ${{ secrets.XSERVER_PATH }}
+        run: |
+          ssh -p "$PORT" -i ~/.ssh/id_deploy "$USER@$HOST" bash -s -- "${DEST%/}" <<'SH'
+          D="$1"; DOM=$(dirname "$(dirname "$D")")
+          echo "== deploy path: $D"; ls -la "$D" | head -15
+          echo "== public_html entries"; ls -la "$DOM/public_html" | grep -iE "^d|nagomi|carehome" | awk '{print $NF}'
+          for x in "$DOM/public_html/nagomi.funs.jp" "$DOM/public_html/nagomi" "$DOM/public_html/carehome"; do [ -e "$x" ] && { echo "-- $x"; ls -la "$x" | head -8; }; done
+          true
+          SH
+      - name: HTTP probes
+        run: |
+          for u in / /ma/ /contact/; do printf '%s ' "$u"; curl -sk -o /tmp/b -w '%{http_code}\n' "http://nagomi.funs.jp$u"; grep -o '<title>[^<]*' /tmp/b | head -1; echo; done
