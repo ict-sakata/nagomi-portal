@@ -47,7 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let cur = 0, timer = null;
     const go = n => {
       cur = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => s.classList.toggle('is-active', i === cur));
+      slides.forEach((s, i) => {
+        s.classList.toggle('is-active', i === cur);
+        const v = s.querySelector('video');
+        if (v) { if (i === cur) { v.currentTime = 0; v.play().catch(() => {}); } else { v.pause(); } }
+      });
       dots.forEach((d, i) => {
         d.classList.remove('is-active');
         if (i === cur) { void d.offsetWidth; d.classList.add('is-active'); }
@@ -55,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const play = () => { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); };
     dots.forEach(d => d.addEventListener('click', () => { go(Number(d.dataset.goto)); play(); }));
+    slides.forEach((s, i) => { const v = s.querySelector('video'); if (v && i !== cur) { v.removeAttribute('autoplay'); v.pause(); } });
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) play();
   }
 
