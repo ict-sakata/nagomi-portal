@@ -64,6 +64,7 @@ if (is_file(__DIR__ . '/config.local.php')) {
 require_once __DIR__ . '/data/services.php';
 require_once __DIR__ . '/data/cases.php';
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/ph.php';
 
 function h(?string $s): string
 {

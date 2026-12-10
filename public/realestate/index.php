@@ -10,7 +10,7 @@ $s = $SERVICES['realestate'];
 <main style="--accent: <?= h($s['accent']) ?>">
   <section class="section">
     <div class="container feature__inner">
-      <div class="feature__visual reveal" aria-hidden="true"><?= icon('realestate', 160) ?></div>
+      <div class="feature__visual reveal"><?= ph('4/3', '不動産の写真', '', 'realestate.jpg') ?></div>
       <div class="reveal">
         <p class="eyebrow">COMING SOON</p>
         <h2 class="section-title">物件情報の掲載は準備中です</h2>

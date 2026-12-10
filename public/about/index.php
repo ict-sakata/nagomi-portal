@@ -3,7 +3,7 @@ require __DIR__ . '/../inc/config.php';
 $pageTitle = 'なごみについて（代表挨拶・企業理念）';
 require __DIR__ . '/../inc/head.php';
 require __DIR__ . '/../inc/header.php';
-$hero = ['en' => 'ABOUT NAGOMI', 'title' => 'なごみについて', 'lead' => '代表挨拶と企業理念', 'crumbs' => ['' => 'なごみについて']];
+$hero = ['en' => 'ABOUT NAGOMI', 'title' => 'なごみについて', 'lead' => '代表挨拶と企業理念', 'crumbs' => ['' => 'なごみについて'], 'image' => '21/9'];
 require __DIR__ . '/../inc/page-hero.php';
 $photo = is_file(__DIR__ . '/../assets/img/ceo.jpg') ? '/assets/img/ceo.jpg' : '';
 ?>
@@ -11,7 +11,7 @@ $photo = is_file(__DIR__ . '/../assets/img/ceo.jpg') ? '/assets/img/ceo.jpg' : '
   <section class="section">
     <div class="container message">
       <div class="message__photo reveal">
-        <?php if ($photo): ?><img src="<?= h($photo) ?>" alt="<?= h(CEO_TITLE . ' ' . CEO_NAME) ?>"><?php else: ?><span>代表写真<br>（撮影後に差し替え）</span><?php endif; ?>
+        <?= ph('4/5', '代表写真（撮影後に差し替え）', '', $photo ? 'ceo.jpg' : '') ?>
       </div>
       <div class="message__body reveal">
         <p class="eyebrow">MESSAGE</p>

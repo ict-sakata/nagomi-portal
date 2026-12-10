@@ -3,7 +3,7 @@ require __DIR__ . '/../inc/config.php';
 $pageTitle = '専門家ネットワーク';
 require __DIR__ . '/../inc/head.php';
 require __DIR__ . '/../inc/header.php';
-$hero = ['en' => 'NETWORK', 'title' => '専門家ネットワーク', 'lead' => '士業や協力会社と連携し、ご相談の内容に合わせて最適な専門家とおつなぎします。', 'crumbs' => ['' => '専門家ネットワーク']];
+$hero = ['en' => 'NETWORK', 'title' => '専門家ネットワーク', 'lead' => '士業や協力会社と連携し、ご相談の内容に合わせて最適な専門家とおつなぎします。', 'crumbs' => ['' => '専門家ネットワーク'], 'image' => '21/9'];
 require __DIR__ . '/../inc/page-hero.php';
 $pros = [
     ['doc', '弁護士', '契約書の確認や、M&Aにともなう法的な手続きをサポートします。'],

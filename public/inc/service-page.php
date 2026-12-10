@@ -6,7 +6,7 @@ $pageTitle = $s['name'];
 $pageDesc = $s['desc'];
 require __DIR__ . '/head.php';
 require __DIR__ . '/header.php';
-$hero = ['en' => $s['no'] . '  ' . strtoupper($s['en']), 'title' => $s['name'], 'lead' => $s['short'], 'crumbs' => ['/service/' => 'サービス', '' => $s['name']]];
+$hero = ['en' => $s['en'], 'title' => $s['name'], 'lead' => $s['short'], 'crumbs' => ['/service/' => 'サービス', '' => $s['name']], 'image' => '21/9'];
 require __DIR__ . '/page-hero.php';
 $lic = licenses_for($slug);
 ?>
@@ -19,7 +19,7 @@ $lic = licenses_for($slug);
         <p><?= h($s['desc']) ?></p>
         <?php if ($lic): ?><p class="note"><?php foreach ($lic as $l): ?><?= h($l['name'] . '　' . $l['number']) ?><br><?php endforeach; ?></p><?php endif; ?>
       </div>
-      <div class="svc-intro__visual reveal" aria-hidden="true"><?= icon($slug, 200) ?></div>
+      <div class="svc-intro__visual reveal"><?= ph('4/5', $s['name'] . 'の写真', '', $slug . '.jpg') ?></div>
     </div>
   </section>
 
@@ -63,7 +63,7 @@ $lic = licenses_for($slug);
       <div class="section-head reveal"><p class="eyebrow">OTHER SERVICES</p><h2 class="section-title">その他のサービス</h2></div>
       <div class="svc-others">
         <?php foreach ($SERVICES as $k => $o): if ($k === $slug) continue; ?>
-        <a class="svc-other reveal" href="/service/<?= h($k) ?>/"><?= icon($k, 28) ?><?= h($o['name']) ?></a>
+        <a class="svc-other reveal" href="/service/<?= h($k) ?>/"><?= ph('4/3', '', 'ph--zoom') ?><span><?= h(strtolower($o['en'])) ?></span><?= h($o['name']) ?></a>
         <?php endforeach; ?>
       </div>
     </div>
