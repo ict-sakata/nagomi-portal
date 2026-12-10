@@ -84,7 +84,7 @@ $deals = array_slice(cases_of(), 0, 6);
         <?php foreach ($SERVICES as $slug => $s): ?>
         <li class="service__item fade">
           <a href="/service/<?= h($slug) ?>/">
-            <?= ph('3/2', $s['name'] . 'の写真', 'ph--zoom') ?>
+            <?= ph('3/2', $s['name'] . 'の写真', 'ph--zoom', 'service-' . $slug . '.jpg') ?>
             <div class="service__text">
               <p class="service__no"><?= h($s['no']) ?><span><?= h(strtolower($s['en'])) ?></span></p>
               <h3 class="service__name"><?= h($s['name']) ?></h3>

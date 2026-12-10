@@ -19,7 +19,7 @@ $lic = licenses_for($slug);
         <p><?= h($s['desc']) ?></p>
         <?php if ($lic): ?><p class="note"><?php foreach ($lic as $l): ?><?= h($l['name'] . '　' . $l['number']) ?><br><?php endforeach; ?></p><?php endif; ?>
       </div>
-      <div class="svc-intro__visual reveal"><?= ph('4/5', $s['name'] . 'の写真', '', $slug . '.jpg') ?></div>
+      <div class="svc-intro__visual reveal"><?= ph('4/5', $s['name'] . 'の写真', '', 'service-' . $slug . '.jpg') ?></div>
     </div>
   </section>
 
@@ -63,7 +63,7 @@ $lic = licenses_for($slug);
       <div class="section-head reveal"><p class="eyebrow">OTHER SERVICES</p><h2 class="section-title">その他のサービス</h2></div>
       <div class="svc-others">
         <?php foreach ($SERVICES as $k => $o): if ($k === $slug) continue; ?>
-        <a class="svc-other reveal" href="/service/<?= h($k) ?>/"><?= ph('4/3', '', 'ph--zoom') ?><span><?= h(strtolower($o['en'])) ?></span><?= h($o['name']) ?></a>
+        <a class="svc-other reveal" href="/service/<?= h($k) ?>/"><?= ph('4/3', '', 'ph--zoom', 'service-' . $k . '.jpg') ?><span><?= h(strtolower($o['en'])) ?></span><?= h($o['name']) ?></a>
         <?php endforeach; ?>
       </div>
     </div>

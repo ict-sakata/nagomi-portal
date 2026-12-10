@@ -13,7 +13,7 @@ require __DIR__ . '/../inc/page-hero.php';
         <?php foreach ($SERVICES as $slug => $sv): ?>
         <li class="fade">
           <a href="/service/<?= h($slug) ?>/">
-            <?= ph('3/2', $sv['name'] . 'の写真', 'ph--zoom') ?>
+            <?= ph('3/2', $sv['name'] . 'の写真', 'ph--zoom', 'service-' . $slug . '.jpg') ?>
             <div class="service__text">
               <p class="service__no"><?= h($sv['no']) ?><span><?= h(strtolower($sv['en'])) ?></span></p>
               <h2 class="service__name"><?= h($sv['name']) ?></h2>
