@@ -470,3 +470,6 @@ main .case-detail__title { font-family: var(--serif); font-weight: 300; font-siz
 /* JSが動かない場合でもローディングを消す */
 .loader { animation: loader-fallback 0s 4s forwards; }
 @keyframes loader-fallback { to { opacity: 0; visibility: hidden; } }
+
+/* メインビジュアルに写真・動画が入ったとき、白文字が読めるよう薄く暗くする */
+.mv__media .ph:has(img, video)::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 22%), linear-gradient(90deg, rgba(0,0,0,.42), rgba(0,0,0,.12) 70%); }
