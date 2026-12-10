@@ -50,7 +50,7 @@ $deals = array_slice(cases_of(), 0, 6);
         <?php foreach ($pick as $c): ?>
         <li class="fade">
           <a href="/ma/case/?id=<?= h($c['id']) ?>" class="pickup__item">
-            <?= ph('4/3', '案件イメージ', 'ph--zoom') ?>
+            <?= ph('4/3', '案件イメージ', 'ph--zoom', 'case-' . strtolower($c['id']) . '.jpg') ?>
             <p class="pickup__meta"><span><?= h(date('Y.m.d', strtotime($c['date']))) ?></span><span><?= h(CASE_TYPES[$c['type']]) ?></span><?php if (!empty($c['sample'])): ?><span class="pickup__sample">掲載イメージ</span><?php endif; ?></p>
             <p class="pickup__title"><?= h($c['title']) ?></p>
           </a>
