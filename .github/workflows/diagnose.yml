@@ -2,6 +2,11 @@ name: Diagnose server
 
 on:
   workflow_dispatch:
+    inputs:
+      remove_old_dir:
+        description: '誤って作った public_html/nagomi を削除する'
+        type: boolean
+        default: false
 
 jobs:
   diagnose:
@@ -23,8 +28,10 @@ jobs:
           PORT: ${{ secrets.XSERVER_PORT || '10022' }}
           DEST: ${{ secrets.XSERVER_PATH }}
         run: |
-          ssh -p "$PORT" -i ~/.ssh/id_deploy "$USER@$HOST" bash -s -- "${DEST%/}" <<'SH'
-          D="$1"; DOM=$(dirname "$(dirname "$D")")
+          ssh -p "$PORT" -i ~/.ssh/id_deploy "$USER@$HOST" bash -s -- "${DEST%/}" "${{ inputs.remove_old_dir }}" <<'SH'
+          D="$1"; RM="$2"; DOM=$(dirname "$(dirname "$D")")
+          OLD="$DOM/public_html/nagomi"
+          if [ "$RM" = "true" ] && [ "$D" != "$OLD" ] && [ -f "$OLD/inc/data/cases.php" ]; then echo "== removing $OLD"; rm -rf "$OLD"; fi
           echo "== deploy path: $D"; ls -la "$D" | head -15
           echo "== public_html entries"; ls -la "$DOM/public_html" | grep -iE "^d|nagomi|carehome" | awk '{print $NF}'
           for x in "$DOM/public_html/nagomi.funs.jp" "$DOM/public_html/nagomi" "$DOM/public_html/carehome"; do [ -e "$x" ] && { echo "-- $x"; ls -la "$x" | head -8; }; done
