@@ -5,16 +5,40 @@
  */
 declare(strict_types=1);
 
-const SITE_NAME     = 'NAGOMI GLOBAL PORTAL';
-const SITE_CATCH    = '人と企業、地域の未来をつなぐ。';
-const COMPANY_NAME  = '株式会社なごみプロモーション';
-const COMPANY_EN    = 'NAGOMI PROMOTION Co., Ltd.';
-const CEO_TITLE     = '代表取締役';
-const CEO_NAME      = '高須 和彦';
-const TEL           = '090-8680-9338';
-const TEL_LINK      = '09086809338';
-const TEL_HOURS     = '受付 平日 9:00〜18:00';
-const EMAIL         = 'k.takasu420@gmail.com';
+/*
+ * 社名・ロゴ・画像フォルダなど「差し替える可能性があるもの」はここに集めています。
+ * 作品集用のコピーでは、同じフォルダに inc/config.site.php を置き、
+ * 同名の define() を先に書けば、このファイルを編集せずに架空の社名へ差し替えられます。
+ * 例: <?php define('COMPANY_NAME', '株式会社サンプル'); define('BRAND_EN', 'SAMPLE'); define('IMG_DIR', 'assets/img-works');
+ */
+if (is_file(__DIR__ . '/config.site.php')) {
+    require __DIR__ . '/config.site.php';
+}
+foreach ([
+    'SITE_NAME'    => 'NAGOMI GLOBAL PORTAL',
+    'SITE_CATCH'   => '人と企業、地域の未来をつなぐ。',
+    'COMPANY_NAME' => '株式会社なごみプロモーション',
+    'COMPANY_SHORT'=> 'なごみプロモーション',
+    'COMPANY_EN'   => 'NAGOMI PROMOTION Co., Ltd.',
+    'BRAND_EN'     => 'NAGOMI PROMOTION',   // 案Bのロゴ・コピーライト
+    'BRAND_LOGO'   => 'nagomi',             // 案Aのロゴ
+    'CEO_TITLE'    => '代表取締役',
+    'CEO_NAME'     => '高須 和彦',
+    'TEL'          => '090-8680-9338',
+    'TEL_LINK'     => '09086809338',
+    'TEL_HOURS'    => '受付 平日 9:00〜18:00',
+    'EMAIL'        => 'k.takasu420@gmail.com',
+    'IMG_DIR'      => 'assets/img',         // 写真・動画のフォルダ（public からの相対パス）
+    'TOP_VARIANT'  => str_starts_with($_SERVER['HTTP_HOST'] ?? '', 'nagomi-b.') ? 'b' : 'a', // トップのデザイン a=白基調 / b=紺×金
+] as $k => $v) {
+    defined($k) || define($k, $v);
+}
+
+/** 画像・動画のURLとファイルパス（IMG_DIR を切り替えると全ページの写真が入れ替わります） */
+function img_url(string $file): string { return '/' . trim(IMG_DIR, '/') . '/' . $file; }
+function img_file(string $file): string { return dirname(__DIR__) . '/' . trim(IMG_DIR, '/') . '/' . $file; }
+function img_if(string $file): string { return is_file(img_file($file)) ? img_url($file) : ''; }
+
 const IS_PREVIEW    = true;
 /** M&A成約実績の件数（高須さんに確認後に数字を入れる。空の間は確認用表示では「〇件」、本番では非表示） */
 const MA_DEALS      = '';   // true の間は noindex と「確認用」表示を出す

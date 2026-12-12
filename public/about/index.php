@@ -5,7 +5,7 @@ require __DIR__ . '/../inc/head.php';
 require __DIR__ . '/../inc/header.php';
 $hero = ['en' => 'ABOUT NAGOMI', 'title' => 'なごみについて', 'lead' => '代表挨拶と企業理念', 'crumbs' => ['' => 'なごみについて'], 'image' => '21/9'];
 require __DIR__ . '/../inc/page-hero.php';
-$photo = is_file(__DIR__ . '/../assets/img/ceo.jpg') ? '/assets/img/ceo.jpg' : '';
+$photo = img_if('ceo.jpg');
 ?>
 <main>
   <section class="section">
@@ -16,7 +16,7 @@ $photo = is_file(__DIR__ . '/../assets/img/ceo.jpg') ? '/assets/img/ceo.jpg' : '
       <div class="message__body reveal">
         <p class="eyebrow">MESSAGE</p>
         <h2 class="message__catch">人と人、企業と企業、<br>そして地域を、<br>和やかにつなぐ存在でありたい。</h2>
-        <p>株式会社なごみプロモーションのホームページをご覧いただき、ありがとうございます。</p>
+        <p><?= h(COMPANY_NAME) ?>のホームページをご覧いただき、ありがとうございます。</p>
         <p>私たちは2016年の創業以来、中小企業の経営戦略、広告・印刷、ホームページ、補助金の活用、コスト削減など、経営者の皆さまの身近な相談相手として歩んでまいりました。多くの経営者とお話しするなかで痛感してきたのは、「会社を誰に託すか」「親のこれからをどうするか」「地域をどう元気にするか」といった悩みが、ひとつの分野だけでは解決できないということです。</p>
         <p>そこで私たちは、M&amp;A・事業承継を入口に、不動産、高齢者の身元引受・生活支援、AI・WEB、農業・地域創生、経営支援の6つの事業と、士業・専門家のネットワークをひとつにつなぐ「NAGOMI GLOBAL PORTAL」を立ち上げました。</p>
         <p>社名の「なごみ」には、関わるすべての方が和やかな気持ちで次の一歩を踏み出せるように、という願いを込めています。どんな小さなご相談でも、まずはお気軽にお声がけください。</p>

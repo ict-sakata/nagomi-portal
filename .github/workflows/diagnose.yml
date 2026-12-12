@@ -7,6 +7,10 @@ on:
         description: '誤って作った public_html/nagomi を削除する'
         type: boolean
         default: false
+      hosts:
+        description: '表示を確認するドメイン（スペース区切り）'
+        type: string
+        default: 'nagomi.funs.jp nagomi-a.works.ict.co.jp nagomi-b.works.ict.co.jp'
 
 jobs:
   diagnose:
@@ -34,9 +38,17 @@ jobs:
           if [ "$RM" = "true" ] && [ "$D" != "$OLD" ] && [ -f "$OLD/inc/data/cases.php" ]; then echo "== removing $OLD"; rm -rf "$OLD"; fi
           echo "== deploy path: $D"; ls -la "$D" | head -15
           echo "== public_html entries"; ls -la "$DOM/public_html" | grep -iE "^d|nagomi|carehome" | awk '{print $NF}'
+          echo "== domains on this server"; ls -1 "$HOME" | grep -E '\.' ; for x in "$HOME"/ict.co.jp/public_html/*; do [ -d "$x" ] && echo "-- $x"; done
           for x in "$DOM/public_html/nagomi.funs.jp" "$DOM/public_html/nagomi" "$DOM/public_html/carehome"; do [ -e "$x" ] && { echo "-- $x"; ls -la "$x" | head -8; }; done
           true
           SH
       - name: HTTP probes
+        env:
+          XHOST: ${{ secrets.XSERVER_HOST }}
         run: |
-          for u in / /ma/ /contact/; do printf '%s ' "$u"; curl -sk -o /tmp/b -w '%{http_code}\n' "http://nagomi.funs.jp$u"; grep -o '<title>[^<]*' /tmp/b | head -1; echo; done
+          echo "== server IP: $(dig +short "$XHOST" | tail -1)"
+          echo "== ict.co.jp NS: $(dig +short NS ict.co.jp | tr '\n' ' ')"
+          for h in ${{ inputs.hosts }}; do
+            echo "== $h ($(dig +short "$h" | tr '\n' ' '))"
+            for u in / /ma/ /contact/; do printf '%s ' "$u"; curl -sk -m 15 -o /tmp/b -w '%{http_code}\n' "https://$h$u" || true; grep -o '<title>[^<]*' /tmp/b 2>/dev/null | head -1; echo; done
+          done

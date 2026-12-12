@@ -1,5 +1,7 @@
 <?php
 require __DIR__ . '/inc/config.php';
+// nagomi-b.〜 のドメインでは案B（紺×金）をトップに出す
+if (TOP_VARIANT === 'b') { require __DIR__ . '/b/index.php'; return; }
 $pageTitle = '';
 $bodyClass = 'is-home';
 $showLoader = true;
@@ -30,7 +32,7 @@ $deals = array_slice(cases_of(), 0, 6);
       </div>
       <?php endforeach; ?>
     </div>
-    <h1 class="mv__brand"><span>NAGOMI GLOBAL PORTAL</span><b><?= h(COMPANY_NAME) ?></b></h1>
+    <h1 class="mv__brand"><span><?= h(SITE_NAME) ?></span><b><?= h(COMPANY_NAME) ?></b></h1>
     <ol class="mv__pager" aria-label="スライド">
       <?php foreach ($slides as $i => $s): ?>
       <li><button type="button" class="<?= $i === 0 ? 'is-active' : '' ?>" data-goto="<?= $i ?>" aria-label="スライド<?= $i + 1 ?>"><span><?= h($s[0]) ?></span><i></i></button></li>
@@ -67,7 +69,7 @@ $deals = array_slice(cases_of(), 0, 6);
       <h2 class="philosophy__title fade">「和（なご）み」で、<br>人と事業をつなぐ。</h2>
       <div class="philosophy__body fade">
         <p>会社を誰かに託したい。新しい事業を始めたい。親のこれからが心配だ。<br>経営と暮らしの悩みは、ひとつの分野だけでは解決できないことがほとんどです。</p>
-        <p>なごみプロモーションは、M&amp;Aを入口に、不動産、シニアライフ、AI・WEB、農業・地域事業まで、<br class="sp-none">6つの事業と専門家のネットワークをひとつにつなぐ総合ポータルです。</p>
+        <p><?= h(COMPANY_SHORT) ?>は、M&amp;Aを入口に、不動産、シニアライフ、AI・WEB、農業・地域事業まで、<br class="sp-none">6つの事業と専門家のネットワークをひとつにつなぐ総合ポータルです。</p>
       </div>
       <a class="link-line fade" href="/about/">代表挨拶・企業理念<i></i></a>
     </div>

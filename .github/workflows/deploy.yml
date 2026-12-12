@@ -48,12 +48,20 @@ jobs:
           USER: ${{ secrets.XSERVER_USER }}
           PORT: ${{ secrets.XSERVER_PORT || '10022' }}
           DEST: ${{ secrets.XSERVER_PATH }}
+          # 追加の公開先（任意）。スペース区切りで複数書けます。
+          # 例: /home/ictcat/ict.co.jp/public_html/nagomi-a.works/ /home/ictcat/ict.co.jp/public_html/nagomi-b.works/
+          EXTRA: ${{ secrets.XSERVER_PATHS_EXTRA }}
         run: |
           test -n "$DEST" || { echo "XSERVER_PATH is not set"; exit 1; }
-          sed -i "s|__DOCROOT__|${DEST%/}|g" public/.htaccess
           chmod 755 public/inc/php83.fcgi
-          rsync -rlptvz --delete \
-            --filter='P inc/config.local.php' \
-            --filter='P .htpasswd' \
-            -e "ssh -p $PORT -i ~/.ssh/id_deploy" \
-            public/ "$USER@$HOST:${DEST%/}/"
+          cp public/.htaccess /tmp/htaccess.tpl
+          for d in $DEST $EXTRA; do
+            echo "== deploy to $d"
+            sed "s|__DOCROOT__|${d%/}|g" /tmp/htaccess.tpl > public/.htaccess
+            rsync -rlptvz --delete \
+              --filter='P inc/config.local.php' \
+              --filter='P inc/config.site.php' \
+              --filter='P .htpasswd' \
+              -e "ssh -p $PORT -i ~/.ssh/id_deploy" \
+              public/ "$USER@$HOST:${d%/}/"
+          done

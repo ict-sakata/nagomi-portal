@@ -9,7 +9,7 @@ require __DIR__ . '/../inc/page-hero.php';
 <main>
   <section class="section">
     <div class="container" style="max-width:960px">
-      <p class="eyebrow">NAGOMI PROMOTION</p>
+      <p class="eyebrow"><?= h(BRAND_EN) ?></p>
       <h2 class="section-title" style="margin-bottom:40px"><?= h(COMPANY_NAME) ?></h2>
       <table class="company-table reveal">
         <?php foreach ($COMPANY as $k => $v): if ($v === '') continue; ?>

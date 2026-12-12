@@ -17,7 +17,7 @@
 <footer class="site-footer">
   <div class="site-footer__top">
     <div class="site-footer__brand">
-      <p class="site-footer__logo">nagomi</p>
+      <p class="site-footer__logo"><?= h(BRAND_LOGO) ?></p>
       <p class="site-footer__company"><?= h(COMPANY_NAME) ?></p>
       <p class="site-footer__addr">〒151-0066 東京都渋谷区西原2-1-2 ガーデンハウスB1<br>支社　茨城県稲敷市須賀津993</p>
     </div>
@@ -40,7 +40,7 @@
   </div>
   <div class="site-footer__bottom">
     <a href="/privacy/">プライバシーポリシー</a>
-    <small>&copy; <?= date('Y') ?> NAGOMI PROMOTION Co., Ltd.</small>
+    <small>&copy; <?= date('Y') ?> <?= h(COMPANY_EN) ?></small>
     <a class="to-top" href="#top">page top<i></i></a>
   </div>
 </footer>

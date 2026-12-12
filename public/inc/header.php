@@ -3,7 +3,7 @@
 <?php endif; ?>
 <header class="site-header<?= !empty($headerOverlay) ? ' site-header--overlay' : '' ?>" id="top">
   <a class="logo" href="/" aria-label="<?= h(COMPANY_NAME) ?> トップへ">
-    <span class="logo__en">nagomi</span>
+    <span class="logo__en"><?= h(BRAND_LOGO) ?></span>
     <span class="logo__ja"><?= h(COMPANY_NAME) ?></span>
   </a>
   <nav class="gnav" id="gnav" aria-label="メインメニュー">

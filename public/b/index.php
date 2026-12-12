@@ -3,11 +3,12 @@
  * トップページ案B（高須さんのイメージ画像をもとにした紺×金のデザイン）
  * 現在のトップ（/）は残したまま、比較用に /b/ で表示します。
  */
-require __DIR__ . '/../inc/config.php';
+require_once __DIR__ . '/../inc/config.php';
 $css = '/assets/css/b.css?v=' . filemtime(__DIR__ . '/../assets/css/b.css');
-$img = fn(string $f) => is_file(__DIR__ . '/../assets/img/' . $f) ? '/assets/img/' . $f : '';
+$img = fn(string $f) => img_if($f);
+$home = TOP_VARIANT === 'b' ? '/' : '/b/';   // 案Bがトップのドメインでは / がホーム
 $nav = [
-    ['/b/', 'ホーム', 'Home'],
+    [$home, 'ホーム', 'Home'],
     ['/service/', '事業案内', 'Our Business'],
     ['/ma/', 'M&A案件', 'M&A'],
     ['/realestate/', '不動産案件', 'Real Estate'],
@@ -30,7 +31,7 @@ $icons = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAGOMI PROMOTION｜<?= h(COMPANY_NAME) ?>（トップ案B）</title>
+<title><?= h(BRAND_EN) ?>｜<?= h(COMPANY_NAME) ?></title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -41,9 +42,9 @@ $icons = [
 <body>
 <header class="b-header">
   <div class="b-header__inner">
-    <a class="b-logo" href="/b/" aria-label="NAGOMI PROMOTION ホーム">
+    <a class="b-logo" href="<?= h($home) ?>" aria-label="<?= h(BRAND_EN) ?> ホーム">
       <svg class="b-logo__mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fd6"/><stop offset="1" stop-color="#0b2a5e"/></linearGradient><linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1f8a5b"/><stop offset="1" stop-color="#7fc8a9"/></linearGradient></defs><circle cx="24" cy="24" r="21" fill="url(#lg1)"/><path d="M8 30c8-2 18-10 30-22-4 14-14 26-30 22z" fill="url(#lg2)" opacity=".95"/><path d="M12 34c10-1 20-8 28-18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-      <span class="b-logo__text">NAGOMI<br>PROMOTION</span>
+      <span class="b-logo__text"><?= str_replace(' ', '<br>', h(BRAND_EN)) ?></span>
     </a>
     <nav class="b-nav" id="b-nav" aria-label="メインメニュー">
       <ul>
@@ -105,7 +106,7 @@ $icons = [
     <div class="b-vision__inner">
       <div class="b-vision__left">
         <h2>人と社会のつながりを、未来へ</h2>
-        <p>NAGOMI PROMOTIONは、<br>人・企業・地域の架け橋として、<br>より良い社会の実現を目指します。</p>
+        <p><?= h(BRAND_EN) ?>は、<br>人・企業・地域の架け橋として、<br>より良い社会の実現を目指します。</p>
       </div>
       <div class="b-vision__right">
         <h3>私たちの想い</h3>
@@ -128,16 +129,16 @@ $icons = [
 
 <footer class="b-footer">
   <div class="b-footer__inner">
-    <a class="b-logo b-logo--light" href="/b/"><svg class="b-logo__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#2f6fd6"/><path d="M8 30c8-2 18-10 30-22-4 14-14 26-30 22z" fill="#4fb38a"/><path d="M12 34c10-1 20-8 28-18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="b-logo__text">NAGOMI<br>PROMOTION</span></a>
+    <a class="b-logo b-logo--light" href="<?= h($home) ?>"><svg class="b-logo__mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#2f6fd6"/><path d="M8 30c8-2 18-10 30-22-4 14-14 26-30 22z" fill="#4fb38a"/><path d="M12 34c10-1 20-8 28-18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="b-logo__text"><?= str_replace(' ', '<br>', h(BRAND_EN)) ?></span></a>
     <ul class="b-footer__nav"><?php foreach ($nav as [$url, $ja]): ?><li><a href="<?= h($url) ?>"><?= h($ja) ?></a></li><?php endforeach; ?></ul>
   </div>
   <div class="b-footer__bottom">
     <p>人と社会のつながりを、未来へ</p>
     <p><?= h(COMPANY_NAME) ?>　<?= h($COMPANY['本社'] ?? '') ?></p>
-    <small>© <?= date('Y') ?> NAGOMI PROMOTION. All Rights Reserved.</small>
+    <small>© <?= date('Y') ?> <?= h(BRAND_EN) ?>. All Rights Reserved.</small>
   </div>
 </footer>
-<?php if (IS_PREVIEW): ?><div class="b-preview">トップ案B（確認用）　<a href="/">現在のトップを見る</a></div><?php endif; ?>
+<?php if (IS_PREVIEW && TOP_VARIANT !== 'b'): ?><div class="b-preview">トップ案B（確認用）　<a href="/">現在のトップを見る</a></div><?php endif; ?>
 <script>
 document.querySelector('.b-menu').addEventListener('click', e => {
   const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
