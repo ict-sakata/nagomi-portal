@@ -50,5 +50,5 @@ jobs:
           echo "== ict.co.jp NS: $(dig +short NS ict.co.jp | tr '\n' ' ')"
           for h in ${{ inputs.hosts }}; do
             echo "== $h ($(dig +short "$h" | tr '\n' ' '))"
-            for u in / /ma/ /contact/; do printf '%s ' "$u"; curl -sk -m 15 -o /tmp/b -w '%{http_code}\n' "https://$h$u" || true; grep -o '<title>[^<]*' /tmp/b 2>/dev/null | head -1; echo; done
+            for u in / /ma/ /contact/; do rm -f /tmp/b; printf '%s ' "$u"; curl -sk -m 15 -o /tmp/b -w '%{http_code}\n' "https://$h$u" || true; grep -o '<title>[^<]*' /tmp/b 2>/dev/null | head -1; echo; done
           done
